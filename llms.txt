@@ -13,8 +13,11 @@
 
 ## Secciones del Sitio Web
 
-- [Inicio](https://agusclient.github.io/#hero): Presentación principal, resumen de módulos y métricas clave.
-- [Configs Players](https://agusclient.github.io/configs-players/): Directorio web de configuraciones verificadas de jugadores de AClient (sensibilidad, DPI, max distance, resolución, Hz y likes con Discord) con soporte ES / PT / EN.
+- [Inicio (Español)](https://agusclient.github.io/#hero): Presentación principal, resumen de módulos y métricas clave.
+- [Home (English)](https://agusclient.github.io/en/): Official English version of AClient for DDNet and Teeworlds with Fast Input, Shared GameSkins, Race Stats, and FAQ.
+- [Configs Players](https://agusclient.github.io/configs-players/): Directorio web de configuraciones verificadas de jugadores de AClient (sensibilidad, DPI, max distance, resolución, Hz y likes con Discord) con soporte ES / PT / EN / RU / DE.
+- [DDNet Friends Widget (Windows)](https://agusclient.github.io/friends-widget/): Widget open source en Rust para la bandeja del sistema de Windows que muestra amigos conectados en DDNet con unión en 1 clic.
+- [Preguntas Frecuentes (FAQ)](https://agusclient.github.io/#faq): Respuestas rápidas sobre instalación, Fast Input, GameSkins compartidas y Configs Players.
 - [GameSkins Compartidas & Hook Glow](https://agusclient.github.io/#gameskin): Innovación visual pionera en DDNet/Teeworlds con sincronización en vivo.
 - [Fast Input](https://agusclient.github.io/#sound-lab): Visualizador interactivo de los 8 motores de respuesta (aX30, aXv2, Fast, Mejor, Saiko, Delta, F, Cloud).
 - [Race Stats](https://agusclient.github.io/#anatomy): Anatomía interactiva del panel de estadísticas de carrera.

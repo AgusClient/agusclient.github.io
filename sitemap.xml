@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://agusclient.github.io/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agusclient.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agusclient.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agusclient.github.io/en/"/>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -32,14 +36,35 @@
     </image:image>
   </url>
   <url>
+    <loc>https://agusclient.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://agusclient.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://agusclient.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agusclient.github.io/en/"/>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://agusclient.github.io/assets/images/race-stats.png</image:loc>
+      <image:title>AClient Live Race Stats HUD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agusclient.github.io/assets/images/fast-input.png</image:loc>
+      <image:title>AClient Fast Input (8 engines incl. aX30 and aXv2)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://agusclient.github.io/assets/images/gameskin-others.png</image:loc>
+      <image:title>AClient Shared GameSkins and Remote Entities</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://agusclient.github.io/configs-players/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agusclient.github.io/friends-widget/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

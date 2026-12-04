@@ -211,7 +211,25 @@ const translations = {
     "footer.nav_home": "Inicio",
     "footer.get_aclient": "Obtener AClient",
     "footer.bottom": "AClient · Proyecto de código abierto de la comunidad, basado en DDNet y TClient.",
-    "footer.clock": "HORA LOCAL:"
+    "footer.clock": "HORA LOCAL:",
+
+    // FAQ
+    "nav.faq": "Preguntas frecuentes",
+    "faq.eyebrow": "DUDAS FRECUENTES // GUÍA RÁPIDA",
+    "faq.title": "PREGUNTAS FRECUENTES",
+    "faq.desc": "Todo lo que necesitás saber sobre instalación, Fast Input, compatibilidad con DDNet y configuraciones de jugadores.",
+    "faq.q1": "¿Qué es AClient y en qué se diferencia de DDNet oficial y TClient?",
+    "faq.a1": "AClient es un cliente competitivo de código abierto para DDNet y Teeworlds basado en DDNet y TClient. Suma 8 motores de Fast Input (incluidos aX30 y aXv2), GameSkins compartidas en tiempo real (GameSkinOthers), Entities remotas, Hook Glow, Race Stats en vivo estilo F1, editor integrado de assets HSLA y herramientas de práctica y moderación.",
+    "faq.q2": "¿AClient es gratis, código abierto y seguro de usar?",
+    "faq.a2": "Sí, AClient es 100% gratuito y de código abierto: todo el código fuente y los ejecutables compilados se publican públicamente en GitHub (github.com/AgusClient/AClient) para que cualquier jugador pueda auditarlo o compilarlo.",
+    "faq.q3": "¿Cómo instalo AClient en Windows sin perder mi configuración actual?",
+    "faq.a3": "Descargá DDNet.exe desde los releases oficiales de AClient y colocá el ejecutable en tu carpeta de DDNet. AClient guarda sus propios ajustes en un dominio aislado (settings_aclient.cfg en AppData) y mantiene compatibilidad hacia atrás con tus configuraciones y binds tc_*.",
+    "faq.q4": "¿Qué es Fast Input y cuál de los 8 motores me conviene elegir?",
+    "faq.a4": "Fast Input reduce el retraso percibido entre tus clics/teclas y la respuesta en pantalla mediante predicción de entrada. AClient ofrece 8 motores (aX30, aXv2, Fast, Mejor, Saiko, Delta, F y Cloud) más margen y offset de predicción, compensación adaptativa de jitter e interpolación (HE, 1:1, Cúbica). Para la mayoría de los jugadores se recomienda empezar con aX30 o aXv2 y ajustar el margen según tu ping.",
+    "faq.q5": "¿Cómo funcionan las GameSkins compartidas (GameSkinOthers) y Entities remotas?",
+    "faq.a5": "AClient sincroniza en la nube las armas, el gancho y el martillo personalizados de cada jugador conectado al cliente, descargándolos en caliente durante la partida. Además permite capas de Entities remotas y efectos visuales como Hook Glow personalizable.",
+    "faq.q6": "¿Cómo puedo ver o subir configuraciones en Configs Players?",
+    "faq.a6": "Entrá a la sección Configs Players para explorar sensibilidad, DPI, cl_mouse_max_distance, resolución y Hz de jugadores verificados. Podés subir o editar tu propia configuración iniciando sesión con Discord o directamente desde AClient."
   },
 
   pt: {
@@ -420,7 +438,25 @@ const translations = {
     "footer.nav_home": "Início",
     "footer.get_aclient": "Obter AClient",
     "footer.bottom": "AClient · Projeto de código aberto comunitário, baseado em DDNet e TClient.",
-    "footer.clock": "HORA LOCAL:"
+    "footer.clock": "HORA LOCAL:",
+
+    // FAQ
+    "nav.faq": "Perguntas Frequentes",
+    "faq.eyebrow": "DÚVIDAS FREQUENTES // GUIA RÁPIDO",
+    "faq.title": "PERGUNTAS FREQUENTES",
+    "faq.desc": "Tudo o que você precisa saber sobre instalação, Fast Input, compatibilidade com DDNet e configs de jogadores.",
+    "faq.q1": "O que é o AClient e qual a diferença para o DDNet oficial e o TClient?",
+    "faq.a1": "O AClient é um cliente competitivo de código aberto para DDNet e Teeworlds baseado em DDNet e TClient. Ele adiciona 8 motores de Fast Input (incluindo aX30 e aXv2), GameSkins compartilhadas em tempo real (GameSkinOthers), Entities remotas, Hook Glow, Race Stats ao vivo estilo F1, editor integrado de assets HSLA e ferramentas de treino e moderação.",
+    "faq.q2": "O AClient é gratuito, open source e seguro?",
+    "faq.a2": "Sim, o AClient é 100% gratuito e de código aberto: todo o código-fonte e os lançamentos são publicados no GitHub (github.com/AgusClient/AClient) para que qualquer jogador possa auditar ou compilar.",
+    "faq.q3": "Como instalar o AClient no Windows sem perder minha configuração atual?",
+    "faq.a3": "Baixe o DDNet.exe nos lançamentos oficiais do AClient e coloque o executável na sua pasta do DDNet. O AClient salva suas próprias opções em um arquivo isolado (settings_aclient.cfg no AppData) mantendo compatibilidade com seus binds e configs tc_*.",
+    "faq.q4": "O que é Fast Input e qual dos 8 motores devo escolher?",
+    "faq.a4": "O Fast Input reduz o atraso percebido entre seus comandos e a resposta na tela por meio de predição de entrada. O AClient inclui 8 motores (aX30, aXv2, Fast, Melhor, Saiko, Delta, F e Cloud) com margem/offset de predição, compensação adaptativa de jitter e interpolação (HE, 1:1, Cúbica). Recomendamos começar por aX30 ou aXv2 e ajustar conforme seu ping.",
+    "faq.q5": "Como funcionam as GameSkins compartilhadas (GameSkinOthers) e Entities remotas?",
+    "faq.a5": "O AClient sincroniza na nuvem as armas, o gancho e o martelo personalizados de cada jogador conectado ao cliente, baixando tudo ao vivo durante a partida, além de camadas de Entities remotas e Hook Glow personalizável.",
+    "faq.q6": "Como ver ou enviar configurações em Configs Players?",
+    "faq.a6": "Acesse a página Configs Players para ver sensibilidade, DPI, cl_mouse_max_distance, resolução e Hz de jogadores verificados. Você pode enviar ou atualizar sua própria config entrando com Discord ou direto pelo AClient."
   },
 
   en: {
@@ -629,7 +665,25 @@ const translations = {
     "footer.nav_home": "Home",
     "footer.get_aclient": "Get AClient",
     "footer.bottom": "AClient · Community open-source project based on DDNet and TClient.",
-    "footer.clock": "LOCAL TIME:"
+    "footer.clock": "LOCAL TIME:",
+
+    // FAQ
+    "nav.faq": "FAQ",
+    "faq.eyebrow": "COMMON QUESTIONS // QUICK GUIDE",
+    "faq.title": "FREQUENTLY ASKED QUESTIONS",
+    "faq.desc": "Everything you need to know about installation, Fast Input engines, DDNet compatibility, and Player Configs.",
+    "faq.q1": "What is AClient and how is it different from official DDNet and TClient?",
+    "faq.a1": "AClient is a free, open-source competitive client for DDNet and Teeworlds built on top of DDNet and TClient. It adds 8 Fast Input engines (including aX30 and aXv2), real-time Shared GameSkins (GameSkinOthers), Remote Entities, customizable Hook Glow, an F1-style live Race Stats HUD, an integrated HSLA Game Assets Editor, plus practice and moderation tools.",
+    "faq.q2": "Is AClient free, open source, and safe to use?",
+    "faq.a2": "Yes. AClient is 100% free and open source. All source code and Windows releases are publicly available on GitHub (github.com/AgusClient/AClient) so anyone in the community can inspect or compile it.",
+    "faq.q3": "How do I install AClient on Windows without losing my existing DDNet settings?",
+    "faq.a3": "Download DDNet.exe from the latest official AClient GitHub release and place it in your DDNet directory. AClient isolates its own cvars inside settings_aclient.cfg in AppData while maintaining backward compatibility with existing DDNet and tc_* configs.",
+    "faq.q4": "What is Fast Input and which of the 8 engines should I choose?",
+    "faq.a4": "Fast Input lowers perceived latency between your mouse/keyboard actions and in-game responsiveness using input prediction. AClient includes 8 engines (aX30, aXv2, Fast, Best, Saiko, Delta, F, and Cloud) with prediction margin/offset, adaptive jitter compensation, boundary clamp, and interpolation modes (HE, 1:1, Cubic). Most competitive players start with aX30 or aXv2 and fine-tune the margin for their ping.",
+    "faq.q5": "How do Shared GameSkins (GameSkinOthers) and Remote Entities work?",
+    "faq.a5": "AClient synchronizes custom weapons, hooks, and hammers in the cloud so every AClient player displays their own custom game assets live in-game with automatic hot-reloading, alongside Remote Entities layers and customizable Hook Glow.",
+    "faq.q6": "How do I browse or submit settings in Player Configs?",
+    "faq.a6": "Open the Player Configs directory to explore verified DDNet player settings including sensitivity, DPI, cl_mouse_max_distance, resolution, and monitor refresh rate (Hz). You can submit or update your own config by signing in with Discord or directly from inside AClient."
   },
 
   ru: {
@@ -838,7 +892,25 @@ const translations = {
     "footer.nav_home": "Главная",
     "footer.get_aclient": "Скачать AClient",
     "footer.bottom": "AClient · Открытый проект сообщества на базе DDNet и TClient.",
-    "footer.clock": "МЕСТНОЕ ВРЕМЯ:"
+    "footer.clock": "МЕСТНОЕ ВРЕМЯ:",
+
+    // FAQ
+    "nav.faq": "Вопросы (FAQ)",
+    "faq.eyebrow": "ЧАСТЫЕ ВОПРОСЫ // ГАЙД",
+    "faq.title": "ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ",
+    "faq.desc": "Всё об установке, движках Fast Input, совместимости с DDNet и конфигах игроков.",
+    "faq.q1": "Что такое AClient и чем он отличается от официального DDNet и TClient?",
+    "faq.a1": "AClient — бесплатный соревновательный клиент с открытым исходным кодом для DDNet и Teeworlds на базе DDNet и TClient. Он добавляет 8 движков Fast Input (включая aX30 и aXv2), общие GameSkin в реальном времени (GameSkinOthers), удалённые Entities, Hook Glow, живой HUD Race Stats в стиле F1, встроенный редактор ассетов HSLA и инструменты тренировки и модерации.",
+    "faq.q2": "Является ли AClient бесплатным и безопасным?",
+    "faq.a2": "Да, AClient на 100% бесплатен и имеет открытый исходный код: весь код и релизы доступны на GitHub (github.com/AgusClient/AClient).",
+    "faq.q3": "Как установить AClient на Windows, не потеряв старые настройки?",
+    "faq.a3": "Скачайте DDNet.exe из последнего релиза AClient и поместите в папку DDNet. Клиент хранит свои настройки отдельно в settings_aclient.cfg в AppData и сохраняет совместимость с конфигами DDNet и tc_*.",
+    "faq.q4": "Что такое Fast Input и какой из 8 движков выбрать?",
+    "faq.a4": "Fast Input снижает ощущаемую задержку ввода с помощью предикции. В AClient есть 8 движков (aX30, aXv2, Fast, Best, Saiko, Delta, F и Cloud) с настройкой запаса предикции, адаптивной компенсацией джиттера и интерполяцией. Большинству игроков лучше начать с aX30 или aXv2.",
+    "faq.q5": "Как работают общие GameSkin (GameSkinOthers) и удалённые Entities?",
+    "faq.a5": "AClient синхронизирует пользовательские скины оружия и хука каждого игрока через облако в реальном времени с автоматической подгрузкой, а также поддерживает слои удалённых Entities и настраиваемый Hook Glow.",
+    "faq.q6": "Как посмотреть или добавить свой конфиг в «Конфиги игроков»?",
+    "faq.a6": "Откройте раздел «Конфиги игроков», чтобы посмотреть чувствительность, DPI, cl_mouse_max_distance, разрешение и Гц проверенных игроков. Добавить или обновить свой конфиг можно через Discord или прямо из AClient."
   },
 
   de: {
@@ -1047,11 +1119,34 @@ const translations = {
     "footer.nav_home": "Start",
     "footer.get_aclient": "AClient holen",
     "footer.bottom": "AClient · Open-Source-Community-Projekt auf Basis von DDNet und TClient.",
-    "footer.clock": "ORTSZEIT:"
+    "footer.clock": "ORTSZEIT:",
+
+    // FAQ
+    "nav.faq": "FAQ",
+    "faq.eyebrow": "HÄUFIGE FRAGEN // KURZANLEITUNG",
+    "faq.title": "HÄUFIG GESTELLTE FRAGEN",
+    "faq.desc": "Alles über Installation, Fast-Input-Engines, DDNet-Kompatibilität und Spieler-Configs.",
+    "faq.q1": "Was ist AClient und wie unterscheidet er sich von offiziellem DDNet und TClient?",
+    "faq.a1": "AClient ist ein kostenloser Open-Source-Wettkampfclient für DDNet und Teeworlds auf Basis von DDNet und TClient. Er bietet 8 Fast-Input-Engines (inkl. aX30 und aXv2), geteilte Echtzeit-GameSkins (GameSkinOthers), Remote Entities, anpassbares Hook Glow, ein Live-Race-Stats-HUD im F1-Stil, einen integrierten HSLA-Asset-Editor sowie Trainings- und Moderationstools.",
+    "faq.q2": "Ist AClient kostenlos, Open Source und sicher?",
+    "faq.a2": "Ja, AClient ist zu 100 % kostenlos und Open Source. Der komplette Quellcode und alle Windows-Releases sind öffentlich auf GitHub (github.com/AgusClient/AClient) einsehbar.",
+    "faq.q3": "Wie installiere ich AClient unter Windows, ohne meine Einstellungen zu verlieren?",
+    "faq.a3": "Lade DDNet.exe aus dem aktuellen AClient-Release herunter und lege die Datei in deinen DDNet-Ordner. AClient speichert eigene Einstellungen isoliert in settings_aclient.cfg (AppData) und bleibt mit bestehenden DDNet- und tc_*-Configs kompatibel.",
+    "faq.q4": "Was ist Fast Input und welche der 8 Engines sollte ich nutzen?",
+    "faq.a4": "Fast Input reduziert die wahrgenommene Eingabeverzögerung durch Input-Prediction. AClient bietet 8 Engines (aX30, aXv2, Fast, Best, Saiko, Delta, F und Cloud) samt Prediction-Margin, adaptiver Jitter-Kompensation und Interpolation. Für die meisten Spieler sind aX30 oder aXv2 der beste Startpunkt.",
+    "faq.q5": "Wie funktionieren geteilte GameSkins (GameSkinOthers) und Remote Entities?",
+    "faq.a5": "AClient synchronisiert individuelle Waffen- und Hook-Skins jedes Spielers in Echtzeit über die Cloud mit automatischem Nachladen, ergänzt durch Remote-Entities-Ebenen und konfigurierbares Hook Glow.",
+    "faq.q6": "Wie finde oder teile ich Einstellungen in Spieler-Configs?",
+    "faq.a6": "Im Bereich Spieler-Configs findest du verifizierte Angaben zu Sensitivität, DPI, cl_mouse_max_distance, Auflösung und Hz. Eigene Configs lassen sich per Discord-Login oder direkt aus AClient heraus einreichen."
   }
 };
 
 function detectBrowserLanguage() {
+  const docDefault = document.documentElement.getAttribute('data-default-lang');
+  if (docDefault && translations[docDefault]) {
+    return docDefault;
+  }
+
   const saved = localStorage.getItem('aclient_lang');
   if (saved && translations[saved]) {
     return saved;
@@ -1073,6 +1168,7 @@ function detectBrowserLanguage() {
 
 class I18nManager {
   constructor() {
+    this.initialDocLang = document.documentElement.getAttribute('data-default-lang') || document.documentElement.lang || 'es';
     this.currentLang = detectBrowserLanguage();
     this.needsDomSync = false;
   }
@@ -1154,7 +1250,7 @@ class I18nManager {
       }
     });
 
-    if (!this.needsDomSync && lang === 'es') {
+    if (!this.needsDomSync && lang === this.initialDocLang) {
       return;
     }
     this.needsDomSync = true;
