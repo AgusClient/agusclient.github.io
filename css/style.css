@@ -2153,7 +2153,7 @@ a.btn-reserve-vip { text-decoration: none; }
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 20px;
-  padding: 2.25rem 2rem;
+  padding: 2rem 1.5rem;
   position: relative;
   overflow: hidden;
   transition: all 0.3s var(--ease-out-expo);
@@ -2188,27 +2188,28 @@ a.btn-reserve-vip { text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
   margin-bottom: 1rem;
 }
 
 .credit-author {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .credit-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.3rem 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
   border-radius: 100px;
   white-space: nowrap;
   flex-shrink: 0;
