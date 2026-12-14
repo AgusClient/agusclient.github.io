@@ -1,0 +1,16 @@
+{
+  "name": "AClient — Cliente Competitivo para DDNet",
+  "short_name": "AClient",
+  "description": "Cliente competitivo de código abierto para DDNet y KoG con 10 motores Fast Input (aXv3 + PCHIP), Team Voice Chat, Music Share, Perfiles y Auto-Updater.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "320x400",
+      "type": "image/png"
+    }
+  ]
+}

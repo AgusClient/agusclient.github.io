@@ -1,39 +1,40 @@
-# AClient // Sitio de producto
+# AClient // Recreación con Anime.js v4
 
-Landing page de **AClient (Clientx30)**, cliente competitivo para DDNet. HTML, CSS y JS, con Three.js (3D) y Web Audio.
+Recreación independiente de la landing page oficial de **AClient** (`agusclient.github.io`), construida desde cero como repositorio separado y animada íntegramente con **Anime.js v4.5.0** siguiendo la guía de [`BowTiedSwan/animejs-skills`](https://github.com/BowTiedSwan/animejs-skills).
 
-## Ver el sitio
-Abrí `index.html` en el navegador, o:
+> El repositorio original (`AgusClient/agusclient.github.io`) permanece intacto; esta versión reemplaza la escena Three.js y los bucles `requestAnimationFrame` manuales por coreografías declarativas de Anime.js v4.
+
+## Cómo ejecutar localmente
+
 ```bash
-cd product-showcase
-python -m http.server 8080   # http://localhost:8080
+python -m http.server 8765 --directory d:\agente\aclient-animejs
 ```
 
-## Imágenes (`assets/images/`)
-| Archivo | Se usa en |
-|---|---|
-| `logo.png` | Header, footer, preloader y favicon |
-| `fast-input.png` | Sección Visión |
-| `race-stats.png` | Race Stats (con hotspots) y galería |
-| `player-menu.png`, `mod-menu.png` | Mod Tools y galería |
-| `gameskin-others.png` | GameSkinOthers |
-| `perfiles.png` | Galería |
+Luego abrí `http://localhost:8765` en tu navegador.
 
-Para cambiar una imagen, reemplazá el archivo manteniendo el nombre, o editá el `src` en `index.html`.
+## APIs de Anime.js v4 utilizadas
 
-## Pendientes
-- Links de Discord y DDNet en el footer (hoy son `#`).
-- Los botones Download y el logo del header apuntan a https://github.com/AgusClient/AClient.
-
-## Idiomas (i18n)
-Selector ubicado en la barra de navegación (a la izquierda de Download). Soporta:
-- 🇪🇸 **Español** (`es`, por defecto)
-- 🇧🇷 **Português** (`pt`)
-- 🇺🇸 **English** (`en`)
-La preferencia se guarda automáticamente en `localStorage`.
+| Módulo / Sección | API de Anime.js v4 | Uso |
+|---|---|---|
+| Global / Media Queries | `createScope`, `engine` | Respuesta a `prefers-reduced-motion`, `(pointer: fine)` y pausa al ocultar pestaña |
+| Hero Entrada & H1 | `createTimeline`, `splitText`, `stagger` | Coreografía escalonada de header, badge, caracteres del H1 (compatible con i18n) y contadores HUD |
+| Escena Cinética Hero | `createDrawable`, `createMotionPath`, `morphTo`, `createDraggable`, `createSpring` | Anillos dibujados en vivo, nodos orbitales sobre trayectorias SVG, núcleo morfeable y medallón arrastrable con retorno elástico |
+| Scroll Progress & Parallax | `onScroll` | Barra de progreso superior sincronizada (`sync: true`), parallax de orbes/tarjetas y reveals por sección |
+| Puntero & Bento 3D | `createAnimatable` | Cursor magnético, spotlight, inclinación 3D del stage hero y tilt de tarjetas `.bento-card` |
+| Marquee & Sound Lab | `animate`, `createTimer` | Marquee con `playbackRate` dinámico al hover, onda armónica sincronizada y transición suave entre los 8 motores Fast Input |
+| Hotspots & FAQ | `createTimeline`, `animate` | Apertura/cierre animado de tooltips en Race Stats y acordeones de altura fluida en Preguntas Frecuentes |
 
 ## Estructura
-- `index.html`: contenido y secciones con atributos `data-i18n`.
-- `css/style.css`: estilos, selector de idioma y temas de color (`[data-theme]`).
-- `js/i18n.js`: motor de traducción con diccionarios completos para Español, Português e English.
-- `js/main.js`: interacciones y eventos; `js/three-scene.js`: escena 3D del hero; `js/audio.js`: tonos de Fast Input.
+
+```text
+aclient-animejs/
+├── index.html
+├── css/style.css
+├── assets/images/
+└── js/
+    ├── vendor/anime.umd.min.js   # Anime.js v4.5.0
+    ├── animations.js             # Coreografía Anime.js v4
+    ├── audio.js                  # Síntesis Web Audio para Fast Input
+    ├── i18n.js                   # Soporte ES / PT / EN / RU / DE
+    └── main.js                   # Interacciones, temas, lab y reloj
+```

@@ -1,36 +1,36 @@
 # AClient
 
-> Cliente competitivo de código abierto para DDNet (DDraceNetwork) y Teeworlds, creado por AgusClient. Incluye Fast Input de 8 motores (incluyendo aX30 y aXv2), GameSkins Compartidas, Entities Remotas, Hook Glow, Race Stats en vivo, editor integrado de assets HSLA y utilidades de práctica y moderación.
+> Cliente competitivo de código abierto para DDNet (DDraceNetwork) y Teeworlds, creado por AgusClient. Incluye 10 motores Fast Input con barra personalizable (incluyendo aXv3 con Harmonic PCHIP, aXv2 y aX30), Apuntado Sub-Tick, desacoplamiento Hook/A-D, Team Voice Chat UDP+Opus, Group Music Share, Perfiles DDNet y KoG.tw con Modo Equipo Cooperativo, FPS Booster con Timer Resolution 0.5ms, Editor de HUD, GameSkins Compartidas e In-Game Auto-Updater.
 
 ## Características Principales
 
-- **Assets Compartidos y Hook Glow (Pionero en DDNet / Teeworlds)**: Primer cliente en sincronizar en la nube GameSkins individuales por jugador (`GameSkinOthers`) y capas de Entities Remotas dinámicas en tiempo real, junto con efecto Hook Glow personalizable.
-- **Fast Input (8 motores)**: Motores `aX30`, `aXv2`, `Fast`, `Mejor`, `Saiko`, `Delta`, `F` y `Cloud`, con margen y offset de predicción, compensación adaptativa inteligente, filtro de seguridad de bordes, interpolación (`HE`, `1:1`, `Cúbica`) y `sub-tick aiming`.
-- **Race Stats HUD**: Overlay en vivo estilo F1 con 8 criterios ordenables, detección de saves (hammer/hook), historial con auto-guardado y exportación en PNG.
-- **Editor de Game Assets**: Lienzo dual doador/resultado con fusión HSLA (`TeeLike`, `Screen`, `Multiply`, `Overlay`) para Entities, Game, HUD, Particles, Emoticons y Extras.
-- **Mod Tools y Práctica**: Menú contextual de jugador, presets de `Kick`, `Mute` y `Ban` con grabación automática de demo de 3 minutos, Fast Practice con fantasma configurable (`0–100%`), Silent Typing, soporte ChaiScript (`.chai`) y configuración aislada `ac_` compatible con binds `tc_*`.
-- **Configs Players y Comunidad con Discord**: Sincronización verificada de configuraciones de jugadores (sensibilidad, DPI, `cl_mouse_max_distance`, resolución y Hz) directamente desde AClient con inicio de sesión de Discord y sistema de Me gusta para GameSkins y configuraciones.
+- **Fast Input (10 motores + barra personalizable)**: Motores `aXv3` (Harmonic PCHIP + RFC 6298 EWMA + Axis Wall-Slide), `aXv2`, `aX30`, `AClient`, `Fast`, `Mejor`, `Saiko`, `Delta`, `F` y `Cloud`, con Apuntado Sub-Tick, desacoplamiento Hook/A-D con Offset Hook independiente, interpolación (`PCHIP`, `Linear 1:1`, `Cúbica`), `aXv3 a otros` (`Solo cuando está congelado`) y Snap Tap sub-tick con auto-bloqueo en DDNet/0xF.
+- **Perfiles DDNet & KoG.tw en Vivo**: Vista individual con puntos, ranking global, temporada, PvP, barras de progreso por dificultad y lista de compañeros, más **Modo Equipo Cooperativo** que detecta el equipo actual y filtra los mapas incompletos en común.
+- **Audio Social In-Game**: **Team Voice Chat** sobre UDP + Opus (Push-to-Talk o VAD, salas privadas y volumen persistente por jugador) y **Music Player / Group Music Share** estilo Dynamic Island con letras sincronizadas, salas grupales con código y slider 0–200% en ESC.
+- **FPS Booster, HUD & Visuales**: `ac_optimizer` con FPS Fog dinámico (`% Zoom`), recorte de partículas/quads, prioridad Windows/Discord, Timer Resolution `0.5ms`, Menu FPS Pacing, Editor interactivo de HUD, Keystrokes O(1) en 3 estilos, Hitbox Real, Motion Blur, Aspect Ratio y fondos MP4/GIF.
+- **Assets Compartidos, Skins & Hook Glow (Pionero en DDNet / Teeworlds)**: Sincronización en la nube de GameSkins (`GameSkinOthers`) y Entities Remotas, descarga de skins solo en freeze, prefijos rápidos, Hook Glow con modo Rainbow RGB y Editor de Game Assets HSLA.
+- **Auto-Updater & Configs Players**: Actualizador en 1 clic desde GitHub Releases con selector de versiones y pre-releases, notas de versión integradas y sincronización automática de configuraciones (sensibilidad, DPI, `cl_mouse_max_distance`, resolución y Hz) con inicio de sesión de Discord.
+- **Mod Tools, Práctica y Ajedrez 1v1**: Menú contextual de jugador, presets editables de `Kick`, `Mute` y `Ban` con demo automática de 3 minutos y acceso directo a Discord, Fast Practice, Ajedrez 1v1 in-game con PGN, Bindwheel, Warlist O(1) y configuración aislada `ac_*` compatible con `tc_*`.
 
 ## Secciones del Sitio Web
 
-- [Inicio (Español)](https://agusclient.github.io/#hero): Presentación principal, resumen de módulos y métricas clave.
-- [Home (English)](https://agusclient.github.io/en/): Official English version of AClient for DDNet and Teeworlds with Fast Input, Shared GameSkins, Race Stats, and FAQ.
+- [Inicio (Español)](https://agusclient.github.io/#hero): Presentación principal, selector diario de temas y resumen de métricas.
+- [Home (English)](https://agusclient.github.io/en/): Official English version of AClient for DDNet and Teeworlds.
 - [Configs Players](https://agusclient.github.io/configs-players/): Directorio web de configuraciones verificadas de jugadores de AClient (sensibilidad, DPI, max distance, resolución, Hz y likes con Discord) con soporte ES / PT / EN / RU / DE.
 - [DDNet Friends Widget (Windows)](https://agusclient.github.io/friends-widget/): Widget open source en Rust para la bandeja del sistema de Windows que muestra amigos conectados en DDNet con unión en 1 clic.
-- [Preguntas Frecuentes (FAQ)](https://agusclient.github.io/#faq): Respuestas rápidas sobre instalación, Fast Input, GameSkins compartidas y Configs Players.
-- [GameSkins Compartidas & Hook Glow](https://agusclient.github.io/#gameskin): Innovación visual pionera en DDNet/Teeworlds con sincronización en vivo.
-- [Fast Input](https://agusclient.github.io/#sound-lab): Visualizador interactivo de los 8 motores de respuesta (aX30, aXv2, Fast, Mejor, Saiko, Delta, F, Cloud).
-- [Race Stats](https://agusclient.github.io/#anatomy): Anatomía interactiva del panel de estadísticas de carrera.
-- [Visión](https://agusclient.github.io/#philosophy): Arquitectura abierta basada en DDNet y TClient con configuración aislada `ac_`.
+- [GameSkins Compartidas & Hook Glow](https://agusclient.github.io/#gameskin): Sincronización en vivo de GameSkins, Entities remotas y Hook Glow.
+- [Fast Input](https://agusclient.github.io/#sound-lab): Visualizador interactivo de los 10 motores de respuesta y panel de Entrada.
+- [Perfiles DDNet & KoG](https://agusclient.github.io/#profiles-hub): Pestañas interactivas de Perfil Individual y Modo Equipo Cooperativo.
+- [Audio Social, HUD & Rendimiento](https://agusclient.github.io/#ecosystem): Voice Chat, Music Share, HUD Editor y FPS Booster.
+- [Auto-Updater & Sync de Configs](https://agusclient.github.io/#updater-sync): Actualizador in-game con selector de versiones, notas de versión y sync con Discord.
 - [Mod Tools](https://agusclient.github.io/#modtools): Herramientas y presets de moderación rápida dentro del cliente.
-- [Galería](https://agusclient.github.io/#gallery): Capturas de perfiles de equipo, menú de jugador, presets mod y Race Stats.
-- [Módulos](https://agusclient.github.io/#specs): Detalle completo de los 10 módulos incluidos.
-- [Créditos](https://agusclient.github.io/#credits): Reconocimientos a desarrolladores y proyectos base de la comunidad DDNet y Teeworlds.
+- [Galería](https://agusclient.github.io/#gallery): Capturas de Perfiles, FPS Booster & Optimizer, Mod Tools y Skins/Dummy.
+- [Módulos](https://agusclient.github.io/#specs): Detalle filtrable de los 16 módulos incluidos.
+- [Preguntas Frecuentes (FAQ)](https://agusclient.github.io/#faq): 8 respuestas rápidas sobre instalación, Fast Input, GameSkins, Voice Chat, FPS Booster y Configs Players.
 
 ## Descarga y Enlaces Oficiales
 
-- [Descargar AClient (DDNet.exe)](https://github.com/AgusClient/AClient/releases/latest/download/DDNet.exe): Descarga directa del ejecutable más reciente para Windows.
-- [Último Release en GitHub (v2.8.5)](https://github.com/AgusClient/AClient/releases/latest): Notas de versión y archivos publicados.
+- [Último Release en GitHub (.zip Windows)](https://github.com/AgusClient/AClient/releases/latest): Descarga del archivo `.zip` oficial más reciente para Windows y notas de versión.
 - [Código Fuente en GitHub](https://github.com/AgusClient/AClient): Repositorio oficial de código abierto.
 - [Comunidad en Discord](https://discord.gg/NsUA52HF2Y): Canal oficial de la comunidad y soporte.
 - [Ko-fi (AgusClient)](https://ko-fi.com/agusx30): Apoyo voluntario al proyecto.

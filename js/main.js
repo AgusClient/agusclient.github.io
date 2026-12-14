@@ -1,7 +1,7 @@
 /**
- * Main Application Script for AClient Showcase
- * Handles i18n, Theme Switcher, Hotspots, Harmonic Waveform Canvas,
- * Conditional Pointer Effects, and Footer World Clock.
+ * Main Application Script for AClient Showcase (Anime.js v4 Edition)
+ * Handles i18n, Theme Switcher, Hotspots, Harmonic Waveform Canvas (createTimer + animate state),
+ * FAQ Accordion, Header Scroll State, and Footer World Clock.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,86 +10,22 @@ document.addEventListener('DOMContentLoaded', () => {
   window.i18n = i18n;
 
   const audio = new window.LuxuryAudioEngine();
-  const scene3D = new window.LuxurySceneManager();
 
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-
-  /* ==========================================================================
-     1. CUSTOM MAGNETIC CURSOR & TILT (Fine pointer only, stops rAF when idle)
-     ========================================================================== */
-  if (isFinePointer) {
-    const cursorDot = document.querySelector('.cursor-dot');
-    const cursorRing = document.querySelector('.cursor-ring');
-    const mouseSpotlight = document.querySelector('.mouse-spotlight');
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-    let cursorRaf = null;
-
-    function renderCursor() {
-      const dx = mouseX - ringX;
-      const dy = mouseY - ringY;
-      ringX += dx * 0.18;
-      ringY += dy * 0.18;
-
-      if (cursorRing) {
-        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      }
-
-      if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
-        ringX = mouseX;
-        ringY = mouseY;
-        cursorRaf = null;
-        return;
-      }
-      cursorRaf = requestAnimationFrame(renderCursor);
-    }
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-
-      if (cursorDot) {
-        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      }
-      if (mouseSpotlight) {
-        mouseSpotlight.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      }
-      if (cursorRaf === null) {
-        cursorRaf = requestAnimationFrame(renderCursor);
-      }
-    }, { passive: true });
-
-    const tiltCards = document.querySelectorAll('.bento-card');
-    tiltCards.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -9;
-        const rotateY = ((x - centerX) / centerX) * 9;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-      }, { passive: true });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      });
-    });
+  if (window.AClientAnimations) {
+    window.AClientAnimations.init();
   }
 
+  const animeLib = window.anime || {};
+  const { animate, createTimer, onScroll } = animeLib;
+
   /* ==========================================================================
-     2. HEADER SCROLL STATE
+     1. HEADER SCROLL STATE
      ========================================================================== */
   const header = document.querySelector('.site-header');
   if (header) {
     let isScrolled = false;
     window.addEventListener('scroll', () => {
-      const next = window.scrollY > 50;
+      const next = window.scrollY > 45;
       if (next !== isScrolled) {
         isScrolled = next;
         header.classList.toggle('scrolled', next);
@@ -98,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     3. FINISH / COLOR THEME CUSTOMIZER
+     2. THEME SWITCHER (Automático según el día + override manual del día)
      ========================================================================== */
   const swatches = document.querySelectorAll('.finish-swatch');
   const activeFinishName = document.querySelector('.active-name');
@@ -106,94 +42,165 @@ document.addEventListener('DOMContentLoaded', () => {
   const finishNames = {
     default: 'Violeta // 01',
     fuchsia: 'Fucsia // 02',
-    azure:   'Cian // 03',
-    gold:    'Dorado // 04'
+    azure: 'Cian // 03',
+    gold: 'Dorado // 04'
   };
 
-  swatches.forEach(swatch => {
-    swatch.addEventListener('click', () => {
-      const theme = swatch.getAttribute('data-finish');
-      swatches.forEach(s => s.classList.remove('active'));
-      swatch.classList.add('active');
+  function getThemeColors() {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      primary: styles.getPropertyValue('--accent-primary').trim() || '#8b5cf6',
+      secondary: styles.getPropertyValue('--accent-secondary').trim() || '#ec4899',
+      tertiary: styles.getPropertyValue('--accent-tertiary').trim() || '#06b6d4'
+    };
+  }
 
-      if (theme === 'default') {
+  function applyTheme(theme, clickedSwatch, persistManual) {
+    const normalized = window.AClientTheme
+      ? window.AClientTheme.applyToDocument(theme)
+      : (finishNames[theme] ? theme : 'default');
+
+    swatches.forEach((s) => s.classList.toggle('active', s.getAttribute('data-finish') === normalized));
+
+    if (!window.AClientTheme) {
+      if (normalized === 'default') {
         document.documentElement.removeAttribute('data-theme');
       } else {
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', normalized);
       }
+    }
 
-      if (activeFinishName) {
-        if (window.i18n) {
-          activeFinishName.textContent = window.i18n.getTranslation(`theme.${theme}`);
-        } else {
-          activeFinishName.textContent = finishNames[theme] || 'Custom';
+    if (persistManual) {
+      if (window.AClientTheme) {
+        window.AClientTheme.saveManualChoice(normalized);
+      } else {
+        try {
+          localStorage.setItem('aclient_theme', normalized);
+        } catch (_) {}
+      }
+    }
+
+    if (activeFinishName) {
+      const translated = window.i18n ? window.i18n.getTranslation(`theme.${normalized}`) : '';
+      activeFinishName.textContent = translated || finishNames[normalized] || 'Custom';
+    }
+
+    document.dispatchEvent(new CustomEvent('aclient:themechange', { detail: { theme: normalized } }));
+
+    if (clickedSwatch && window.AClientAnimations) {
+      window.AClientAnimations.animateThemeSwitch(clickedSwatch);
+    }
+  }
+
+  const initialTheme = window.AClientTheme
+    ? window.AClientTheme.resolveInitialTheme()
+    : 'default';
+
+  applyTheme(initialTheme, null, false);
+
+  swatches.forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      const theme = swatch.getAttribute('data-finish') || 'default';
+      applyTheme(theme, swatch, true);
+    });
+  });
+
+  /* ==========================================================================
+     3. PERFILES DDNET & KOG INTERACTIVE TABS
+     ========================================================================== */
+  const profileTabBtns = Array.from(document.querySelectorAll('.profiles-tab-btn'));
+  const profilePanels = Array.from(document.querySelectorAll('.profiles-panel'));
+
+  function activateProfileTab(tabKey, playSound) {
+    profileTabBtns.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-profile-tab') === tabKey;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    profilePanels.forEach((panel) => {
+      const isMatch = panel.getAttribute('data-profile-panel') === tabKey;
+      panel.classList.toggle('active', isMatch);
+      panel.hidden = !isMatch;
+      if (isMatch && window.AClientAnimations && window.AClientAnimations.animateProfilePanel) {
+        window.AClientAnimations.animateProfilePanel(panel);
+      }
+    });
+
+    if (playSound && window.audioEngine) {
+      window.audioEngine.playClick(tabKey === 'team' ? 620 : 520);
+    }
+  }
+
+  profileTabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-profile-tab');
+      if (key && !btn.classList.contains('active')) {
+        activateProfileTab(key, true);
+      }
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + profileTabBtns.length) % profileTabBtns.length;
+        const nextBtn = profileTabBtns[nextIdx];
+        if (nextBtn) {
+          nextBtn.focus();
+          activateProfileTab(nextBtn.getAttribute('data-profile-tab'), true);
         }
       }
-
-      scene3D.setTheme(theme);
     });
   });
 
   /* ==========================================================================
-     4. INTERACTIVE ANATOMY HOTSPOTS
-     ========================================================================== */
-  const hotspots = document.querySelectorAll('.hotspot-pin');
-  hotspots.forEach(pin => {
-    const btn = pin.querySelector('.hotspot-button');
-    if (!btn) return;
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isActive = pin.classList.contains('active');
-      hotspots.forEach(p => {
-        p.classList.remove('active');
-        const b = p.querySelector('.hotspot-button');
-        if (b) b.setAttribute('aria-expanded', 'false');
-      });
-
-      if (!isActive) {
-        pin.classList.add('active');
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-
-  document.addEventListener('click', () => {
-    hotspots.forEach(p => {
-      p.classList.remove('active');
-      const b = p.querySelector('.hotspot-button');
-      if (b) b.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  /* ==========================================================================
-     5. ACOUSTIC SOUND LAB (HARMONIC WAVE VISUALIZER)
+     4. FAST INPUT WAVE LAB (Driven by Anime.js createTimer + animate state)
      ========================================================================== */
   const waveCanvas = document.getElementById('waveCanvas');
   if (waveCanvas) {
     const ctx = waveCanvas.getContext('2d');
-    let waveWidth = waveCanvas.width = Math.min(waveCanvas.offsetWidth || 800, 1400);
-    let waveHeight = waveCanvas.height = waveCanvas.offsetHeight || 240;
-    let waveStep = 0;
-    let waveFreqMod = 0.012;
-    let waveAmpMod = 45;
-    let waveVisible = false;
-    let waveRaf = null;
+    const telemetryName = document.getElementById('telemetryEngineName');
+    const telemetryFreq = document.getElementById('telemetryFreq');
+    const telemetryLatency = document.getElementById('telemetryLatency');
 
-    const renderWaveFrame = () => {
+    let waveWidth = (waveCanvas.width = Math.min(waveCanvas.offsetWidth || 800, 1400));
+    let waveHeight = (waveCanvas.height = waveCanvas.offsetHeight || 240);
+
+    const waveState = {
+      freq: 0.008,
+      amp: 36,
+      speed: 0.032,
+      phase: 0,
+      latency: 0.12
+    };
+
+    let waveGradient = null;
+    function rebuildWaveGradient() {
+      const colors = getThemeColors();
+      const grad = ctx.createLinearGradient(0, 0, waveWidth, 0);
+      grad.addColorStop(0, colors.primary);
+      grad.addColorStop(0.5, colors.tertiary);
+      grad.addColorStop(1, colors.secondary);
+      waveGradient = grad;
+    }
+
+    rebuildWaveGradient();
+    document.addEventListener('aclient:themechange', () => {
+      rebuildWaveGradient();
+      renderWaveFrame();
+    });
+
+    function renderWaveFrame() {
       ctx.clearRect(0, 0, waveWidth, waveHeight);
 
       ctx.beginPath();
-      ctx.lineWidth = 2.5;
-      const grad1 = ctx.createLinearGradient(0, 0, waveWidth, 0);
-      grad1.addColorStop(0, '#8b5cf6');
-      grad1.addColorStop(0.5, '#00f5d4');
-      grad1.addColorStop(1, '#ec4899');
-      ctx.strokeStyle = grad1;
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = waveGradient || '#8b5cf6';
 
-      for (let x = 0; x < waveWidth; x += 2) {
-        const y = waveHeight / 2 +
-                  Math.sin(x * waveFreqMod + waveStep) * waveAmpMod +
-                  Math.sin(x * (waveFreqMod * 0.5) + waveStep * 0.5) * (waveAmpMod * 0.4);
+      for (let x = 0; x <= waveWidth; x += 4) {
+        const y =
+          waveHeight / 2 +
+          Math.sin(x * waveState.freq + waveState.phase) * waveState.amp +
+          Math.sin(x * (waveState.freq * 0.5) + waveState.phase * 0.5) * (waveState.amp * 0.38);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -202,81 +209,181 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.lineWidth = 1;
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      for (let x = 0; x < waveWidth; x += 2) {
-        const y = waveHeight / 2 +
-                  Math.cos(x * (waveFreqMod * 1.5) - waveStep * 1.2) * (waveAmpMod * 0.65);
+      for (let x = 0; x <= waveWidth; x += 4) {
+        const y =
+          waveHeight / 2 +
+          Math.cos(x * (waveState.freq * 1.5) - waveState.phase * 1.2) * (waveState.amp * 0.62);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      waveStep += 0.035;
-    };
-
-    const startWaveLoop = () => {
-      if (waveRaf !== null) return;
-      const drawWaves = () => {
-        if (!waveVisible || document.hidden) {
-          waveRaf = null;
-          return;
-        }
-        waveRaf = requestAnimationFrame(drawWaves);
-        renderWaveFrame();
-      };
-      waveRaf = requestAnimationFrame(drawWaves);
-    };
+      waveState.phase += waveState.speed;
+    }
 
     renderWaveFrame();
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => {
-        waveVisible = en.isIntersecting;
-        if (waveVisible) startWaveLoop();
-      }).observe(waveCanvas);
-    } else {
-      waveVisible = true;
-      startWaveLoop();
+    if (typeof createTimer === 'function') {
+      const waveTimer = createTimer({
+        loop: true,
+        autoplay: false,
+        onUpdate: renderWaveFrame
+      });
+
+      const soundLabSection = document.getElementById('sound-lab');
+      if (soundLabSection && 'IntersectionObserver' in window) {
+        const waveObserver = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          if (entry.isIntersecting) waveTimer.play();
+          else waveTimer.pause();
+        }, { threshold: 0.01 });
+        waveObserver.observe(soundLabSection);
+      } else if (typeof onScroll === 'function') {
+        onScroll({
+          target: '#sound-lab',
+          enter: 'bottom top',
+          leave: 'top bottom',
+          onEnter: () => waveTimer.play(),
+          onLeave: () => waveTimer.pause()
+        });
+      } else {
+        waveTimer.play();
+      }
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && waveVisible) startWaveLoop();
-    });
-
+    let canvasRect = null;
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         waveWidth = waveCanvas.width = Math.min(waveCanvas.offsetWidth || 800, 1400);
         waveHeight = waveCanvas.height = waveCanvas.offsetHeight || 240;
+        canvasRect = null;
+        rebuildWaveGradient();
         renderWaveFrame();
       }, 120);
     }, { passive: true });
 
-    if (isFinePointer) {
+    if (window.matchMedia('(pointer: fine)').matches) {
+      waveCanvas.addEventListener('mouseenter', () => {
+        canvasRect = waveCanvas.getBoundingClientRect();
+      }, { passive: true });
+
+      waveCanvas.addEventListener('mouseleave', () => {
+        canvasRect = null;
+      }, { passive: true });
+
       waveCanvas.addEventListener('mousemove', (e) => {
-        const rect = waveCanvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        waveFreqMod = 0.005 + (x / waveWidth) * 0.02;
-        waveAmpMod = 20 + ((waveHeight - y) / waveHeight) * 60;
+        if (!canvasRect) canvasRect = waveCanvas.getBoundingClientRect();
+        const x = e.clientX - canvasRect.left;
+        const y = e.clientY - canvasRect.top;
+        waveState.freq = 0.005 + (x / Math.max(canvasRect.width, 1)) * 0.022;
+        waveState.amp = 18 + ((canvasRect.height - y) / Math.max(canvasRect.height, 1)) * 62;
       }, { passive: true });
     }
 
     const toneButtons = document.querySelectorAll('.tone-button');
-    toneButtons.forEach(btn => {
+    toneButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const freq = parseFloat(btn.getAttribute('data-freq') || '432');
-        toneButtons.forEach(b => b.classList.remove('active'));
+        const engineName = btn.getAttribute('data-engine') || btn.textContent.trim();
+        const freqHz = parseFloat(btn.getAttribute('data-freq') || '440');
+        const targetWave = parseFloat(btn.getAttribute('data-wave') || '0.012');
+        const targetAmp = parseFloat(btn.getAttribute('data-amp') || '45');
+        const targetSpeed = parseFloat(btn.getAttribute('data-speed') || '0.04');
+        const targetLatency = parseFloat(btn.getAttribute('data-latency') || '0.10');
+
+        toneButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        waveFreqMod = parseFloat(btn.getAttribute('data-wave') || '0.012');
-        audio.playTone(freq, 1.2);
-        renderWaveFrame();
+
+        if (telemetryName) telemetryName.textContent = engineName;
+        if (telemetryFreq) telemetryFreq.textContent = `${Math.round(freqHz)} Hz`;
+
+        if (typeof animate === 'function') {
+          animate(waveState, {
+            freq: targetWave,
+            amp: targetAmp,
+            speed: targetSpeed,
+            latency: targetLatency,
+            duration: 600,
+            ease: 'outExpo',
+            onUpdate: () => {
+              if (telemetryLatency) {
+                telemetryLatency.textContent = `${waveState.latency.toFixed(2)} ms`;
+              }
+            }
+          });
+        } else {
+          waveState.freq = targetWave;
+          waveState.amp = targetAmp;
+          waveState.speed = targetSpeed;
+          waveState.latency = targetLatency;
+          if (telemetryLatency) telemetryLatency.textContent = `${targetLatency.toFixed(2)} ms`;
+        }
+
+        audio.playTone(freqHz, 1.1);
+        if (window.AClientAnimations) {
+          window.AClientAnimations.animateEnginePulse(btn);
+        }
       });
     });
   }
 
   /* ==========================================================================
-     6. LIVE WORLD CLOCK IN FOOTER
+     5. SPECS CATEGORY FILTER
+     ========================================================================== */
+  const specFilterBtns = document.querySelectorAll('.spec-filter-btn');
+  const specTiles = document.querySelectorAll('.spec-tile[data-category]');
+  if (specFilterBtns.length && specTiles.length) {
+    specFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        specFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+
+        const visibleTiles = [];
+        specTiles.forEach((tile) => {
+          const cat = tile.getAttribute('data-category');
+          const match = filter === 'all' || cat === filter;
+          tile.classList.toggle('is-hidden', !match);
+          if (match) {
+            tile.style.opacity = '1';
+            visibleTiles.push(tile);
+          }
+        });
+
+        if (window.AClientAnimations && typeof window.AClientAnimations.animateSpecFilter === 'function') {
+          window.AClientAnimations.animateSpecFilter(visibleTiles);
+        }
+      });
+    });
+  }
+
+  /* ==========================================================================
+     6. FAQ ACCORDION (Anime.js height + opacity)
+     ========================================================================== */
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const questionBtn = item.querySelector('.faq-question');
+    const wrap = item.querySelector('.faq-answer-wrap');
+    if (wrap && item.classList.contains('open')) {
+      wrap.style.height = 'auto';
+      wrap.style.opacity = '1';
+    }
+    if (!questionBtn) return;
+
+    questionBtn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      if (window.AClientAnimations) {
+        window.AClientAnimations.animateAccordionToggle(item, !isOpen);
+      } else {
+        item.classList.toggle('open', !isOpen);
+        questionBtn.setAttribute('aria-expanded', String(!isOpen));
+      }
+    });
+  });
+
+  /* ==========================================================================
+     6. LIVE WORLD CLOCK IN FOOTER (Anime.js createTimer)
      ========================================================================== */
   const timeEl = document.getElementById('live-time');
   function updateWorldClock() {
@@ -289,7 +396,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   if (timeEl) {
-    setInterval(updateWorldClock, 1000);
     updateWorldClock();
+    if (typeof createTimer === 'function') {
+      createTimer({
+        duration: 1000,
+        loop: true,
+        onLoop: updateWorldClock
+      });
+    } else {
+      setInterval(updateWorldClock, 1000);
+    }
   }
 });
